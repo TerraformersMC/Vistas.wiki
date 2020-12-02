@@ -12,12 +12,10 @@ The first string being the name in which config uses, it is recommended this is 
 
 Cinderscapes puts in cinderscapes_panorama as its name, so people know what it is! Cinderscapes uses cinderscapes:textures/panorama/nether to identify what textures to use for the panorama. Cinderscapes chose to use the nether wastes music for its panorama music, it could have also chosen its own sound event or music sound.
 
-**_If you want to use your own sound event, make sure you register it before adding!_**
-
 ## Via resourcepack
 
 #### An example resourcepack
-I have supplied y'all with [a resource pack](https://www.dropbox.com/s/or2hh8rhqrmilvi/Panorama%20Pack%20One.zip?dl=0) you can use as an example, you can examine it, or even copy it into your own! This is really not something you should use by itself though, as the music choices are awful (but that's just my opinion).
+I have supplied y'all with [a resource pack](https://www.dropbox.com/s/v8t2ji2mm0vclz3/Panorama%20Pack%20One.zip?dl=0) you can use as an example, you can examine it, or even copy it into your own! This is really not something you should use by itself though, as the music choices are awful (but that's just my opinion).
 
 #### A written tutorial
 In a resourcepack, to create a panorama, create a `panoramas.json` directly inside of `assets/modid`, where `sounds.json` also goes. `panoramas.json` follows the same format as `sounds.json`.
