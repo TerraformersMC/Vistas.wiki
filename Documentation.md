@@ -1,14 +1,3 @@
-## Via code
-Somewhere in your mod initializer, have a line like this. Let's use cinderscapes as a mod example.
-```java
-Panorama.addBuiltInPanorama(new Panorama("cinderscapes_panorama", new Identifier("cinderscapes", "textures/panorama/nether"), new Identifier("music.nether.nether_wastes"), 5));
-// Or using a custom Music Sound
-Panorama.addBuiltInPanorama(new Panorama("cinderscapes_panorama", new Identifier("cinderscapes", "textures/panorama/nether"), new MusicSound(new SoundEvent(new Identifier("music.nether.nether_wastes")), 20, 600, true), 5));
-```
-The first string being the name in which config uses, it is recommended this is used like an identifier `path:name` but it is not required. The second identifier being the identifier to the textures, the third identifier being what music plays, and the last integer being the weight, or how often that one is chosen.
-
-Cinderscapes puts in cinderscapes_panorama as its name, so people know what it is! Cinderscapes uses cinderscapes:textures/panorama/nether to identify what textures to use for the panorama. Cinderscapes chose to use the nether wastes music for its panorama music, it could have also chosen its own sound event or music sound.
-
 ## Via resourcepack
 
 #### An example resourcepack
@@ -18,12 +7,75 @@ I have supplied y'all with [a resource pack](https://www.dropbox.com/s/v8t2ji2mm
 In a resourcepack, to create a panorama, create a `panoramas.json` directly inside of `assets/modid`, where `sounds.json` also goes. `panoramas.json` follows the same format as `sounds.json`.
 ```groovy
 {
- "minecraft": {
-  "name": "minecraft:minecraft",
+// The name of the panorama (not locally used)
+ "default": {
+  // The name used for config.
+  "name": "Minecraft",
+
+  // The identifier of the textures to show
   "panoramaId": "textures/gui/title/background/panorama",
+
+  // The identifier of the music it plays
   "musicId": "music.menu",
+
+  // The movement settings
+  "movementSettings": {
+   // Does it move?
+   "frozen": false,
+
+   // How much to add to X
+   "addedX": 0.0,
+
+   // How much to add to Y
+   "addedY": 0.0,
+
+   // How fast it moves (compared to normal)
+   "speedMultiplier": 1.0,
+
+   // Move woozily
+   "woozy": false
+  },
+
+  // How much this one is picked
   "weight": 1
  }
 }
 ```
-`name` is the name of the panorama used in the config. `panoramaId` is the identifier of the textures used for the panorama, `musicId` (optional) is the identifier for the music to play (default being `music.menu`), `weight` (optional) is how often it is chosen (default being `1`).
+
+## Via code
+Somewhere in your mod initializer, have something like this (variables are used for space and clarity). And let's use Cinderscapes as an example.
+```java
+// The name that the config uses to show this panorama.
+String panoramaName = "cinderscapes:panorama";
+
+// The identifier of the panorama textures.
+Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/panorama/nether");
+
+// The sound event that the music plays (can also be a MusicSound).
+SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
+
+// The Movement Settings
+
+// Does the panorama move?
+boolean frozen = false;
+
+// How much to add on the X axis
+float addedX = 0.0F;
+
+// How much to add on the Y axis
+float addedY = 0.0F;
+
+// How fast it moves (compared to normal)
+float speedMultiplier = 1.0F;
+
+// Move woozily
+boolean woozy = false;
+
+MovementSettings panoramaMovementSettings = new MovementSettings(frozen, addedX, addedY, speedMultiplier, woozy);
+
+// How much the panorama is chosen
+int weight = 1;
+
+Panorama panorama = new Panorama(panoramaName, panoramaBackgroundId, panoramaMusic, panoramaMovementSettings, weight);
+Panorama.addBuiltInPanorama(panorama);
+```
