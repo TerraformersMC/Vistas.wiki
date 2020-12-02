@@ -1,6 +1,3 @@
-# How to use the library
-A simple tutorial for how to use this neat tool!
-
 ## Via code
 Somewhere in your mod initializer, have a line like this. Let's use cinderscapes as a mod example.
 ```java
