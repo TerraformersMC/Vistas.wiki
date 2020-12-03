@@ -69,53 +69,55 @@ Or use a music sound instead of an identifier. **Don't use both**
 ```
 
 
-## Via code
-Somewhere in your mod initializer, have something like this (variables are used for space and clarity). And let's use Cinderscapes as an example.
+## Java API
 
-### Making a new panorama
-#### The movement settings
+#### Api class
+Create a class such as the one below, variables are separated for clarity. Let's use cinderscapes as an example.
 ```java
+public class ExampleVistasApiImpl implements VistasApi {
+    @Override
+    public void appendPanoramas(Set<Panorama> panoramas) {
 
-// The Movement Settings
+        // The name that the config uses to show this panorama.
+        String panoramaName = "cinderscapes:panorama";
 
-// Does the panorama move?
-boolean frozen = false;
+        // The identifier of the panorama textures.
+        Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/gui/panorama/panorama");
 
-// How much to add on the X axis
-float addedX = 0.0F;
+        // The sound event that the music plays (can also be a MusicSound).
+        SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
 
-// How much to add on the Y axis
-float addedY = 0.0F;
+        // How much the panorama is chosen
+        int weight = 1;
 
-// How fast it moves (compared to normal)
-float speedMultiplier = 1.0F;
+        // The Movement Settings
 
-// Move woozily
-boolean woozy = false;
+        // Does the panorama move?
+        boolean frozen = false;
 
-MovementSettings panoramaMovementSettings = new MovementSettings(frozen, addedX, addedY, speedMultiplier, woozy);
+        // How much to add on the X axis
+        float addedX = 0.0F;
+
+        // How much to add on the Y axis
+        float addedY = 0.0F;
+
+        // How fast it moves (compared to normal)
+        float speedMultiplier = 1.0F;
+
+        // Move woozily
+        boolean woozy = false;
+
+        Panorama.MovementSettings movementSettings = new Panorama.MovementSettings(frozen, addedX, addedY, speedMultiplier, woozy);
+
+        panoramas.add(new Panorama(panoramaName, panoramaBackgroundId, panoramaMusic, movementSettings, weight));
+    }
+}
 ```
 
-#### The panorama
-
-```java
-// The name that the config uses to show this panorama.
-String panoramaName = "cinderscapes:panorama";
-
-// The identifier of the panorama textures.
-Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/panorama/nether");
-
-// The sound event that the music plays (can also be a MusicSound).
-SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
-
-// How much the panorama is chosen
-int weight = 1;
-
-Panorama panorama = new Panorama(panoramaName, panoramaBackgroundId, panoramaMusic, panoramaMovementSettings, weight);
-```
-
-### Adding it to the list
-
-```java
-Panorama.addBuiltInPanorama(panorama);
+#### fabric.mod.json
+Add the class you just made into an entrypoint to your fabric.mod.json, such as this one here
+```groovy
+"entrypoints": {
+    "vistas": [ "com.example.mod.ExampleVistasApiImpl" ]
+}
 ```
