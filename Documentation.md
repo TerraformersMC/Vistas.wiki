@@ -41,7 +41,7 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
  }
 }
 ```
-Or use a music sound instead of an identifier
+Or use a music sound instead of an identifier. **Don't use both**
 ```groovy
 {
  "default": {
