@@ -60,7 +60,7 @@ Or use a music sound instead of an identifier. **Don't use both**
    "max_delay": 600,
 
    // When this music is supposed to play, cut off the old music and play this one?. (optional)
-   "replace_current_music": false
+   "replace_current_music": true
   },
 
   "weight": 1
