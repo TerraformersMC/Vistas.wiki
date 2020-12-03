@@ -48,18 +48,18 @@ Or use a music sound instead of an identifier
   "name": "Minecraft",
   "panoramaId": "textures/gui/title/background/panorama",
 
-  // The music sound
+  // The music sound. (optional)
   "musicSound": {
-   // The identifier of what music to play
+   // The identifier of what music to play. (optional)
    "sound": "music.menu",
 
-   // The minimum time to wait before it plays (in ticks)
+   // The minimum time to wait before it plays (in ticks). (optional)
    "min_delay": 20,
 
-   // The maximum time to wait before it plays (in ticks)
+   // The maximum time to wait before it plays (in ticks). (optional)
    "max_delay": 600,
 
-   // When this music is supposed to play, cut off the old music and play this one?
+   // When this music is supposed to play, cut off the old music and play this one?. (optional)
    "replace_current_music": false
   },
 
