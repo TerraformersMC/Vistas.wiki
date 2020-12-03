@@ -1,7 +1,7 @@
 ## Via resourcepack
 
 #### An example resourcepack
-I have supplied y'all with [a resource pack](https://www.dropbox.com/s/v8t2ji2mm0vclz3/Panorama%20Pack%20One.zip?dl=0) you can use as an example, you can examine it, or even copy it into your own! This is really not something you should use by itself though, as the music choices are awful (but that's just my opinion).
+I have supplied y'all with [a resource pack](https://www.dropbox.com/s/k5uxmzyb5v771i9/Panorama%20Pack%20One.zip?dl=0) you can use as an example, you can examine it, or even copy it into your own! This is really not something you should use by itself though, as the music choices are awful (but that's just my opinion).
 
 #### A written tutorial
 In a resourcepack, to create a panorama, create a `panoramas.json` directly inside of `assets/modid`, where `sounds.json` also goes. `panoramas.json` follows the same format as `sounds.json`. Anything with `(optional)` has the default already set in this example.
