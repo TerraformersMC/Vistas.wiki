@@ -41,6 +41,33 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
  }
 }
 ```
+Or use a music sound instead of an identifier
+```groovy
+{
+ "default": {
+  "name": "Minecraft",
+  "panoramaId": "textures/gui/title/background/panorama",
+
+  // The music sound
+  "musicSound": {
+   // The identifier of what music to play
+   "sound": "music.menu",
+
+   // The minimum time to wait before it plays (in ticks)
+   "min_delay": 20,
+
+   // The maximum time to wait before it plays (in ticks)
+   "max_delay": 600,
+
+   // When this music is supposed to play, cut off the old music and play this one?
+   "replace_current_music": false
+  },
+
+  "weight": 1
+ }
+}
+```
+
 
 ## Via code
 Somewhere in your mod initializer, have something like this (variables are used for space and clarity). And let's use Cinderscapes as an example.
