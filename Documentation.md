@@ -44,15 +44,10 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
 
 ## Via code
 Somewhere in your mod initializer, have something like this (variables are used for space and clarity). And let's use Cinderscapes as an example.
+
+### Making a new panorama
+#### The movement settings
 ```java
-// The name that the config uses to show this panorama.
-String panoramaName = "cinderscapes:panorama";
-
-// The identifier of the panorama textures.
-Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/panorama/nether");
-
-// The sound event that the music plays (can also be a MusicSound).
-SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
 
 // The Movement Settings
 
@@ -72,10 +67,28 @@ float speedMultiplier = 1.0F;
 boolean woozy = false;
 
 MovementSettings panoramaMovementSettings = new MovementSettings(frozen, addedX, addedY, speedMultiplier, woozy);
+```
+
+#### The panorama
+
+```java
+// The name that the config uses to show this panorama.
+String panoramaName = "cinderscapes:panorama";
+
+// The identifier of the panorama textures.
+Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/panorama/nether");
+
+// The sound event that the music plays (can also be a MusicSound).
+SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
 
 // How much the panorama is chosen
 int weight = 1;
 
 Panorama panorama = new Panorama(panoramaName, panoramaBackgroundId, panoramaMusic, panoramaMovementSettings, weight);
+```
+
+### Adding it to the list
+
+```java
 Panorama.addBuiltInPanorama(panorama);
 ```
