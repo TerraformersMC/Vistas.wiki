@@ -12,7 +12,7 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
 // The name of the panorama (not locally used)
  "default": {
   // The name used for config.
-  "name": "Minecraft",
+  "name": "minecraft",
 
   // The identifier of the textures to show.
   "panoramaId": "textures/gui/title/background/panorama",
