@@ -77,42 +77,54 @@ Or use a music sound instead of an identifier. **Don't use both**
 Create a class such as the one below, variables are separated for clarity. Let's use cinderscapes as an example.
 ```java
 public class ExampleVistasApiImpl implements VistasApi {
-    @Override
-    public void appendPanoramas(Set<Panorama> panoramas) {
 
-        // The name that the config uses to show this panorama.
-        String panoramaName = "cinderscapes:panorama";
+	@Override
+	public void appendPanoramas(Set<Panorama> panoramas) {
 
-        // The identifier of the panorama textures.
-        Identifier panoramaBackgroundId = new Identifier("cinderscapes", "textures/gui/panorama/panorama");
+		// The name that the config uses to show this panorama.
+		String name = "cinderscapes:panorama";
 
-        // The sound event that the music plays (can also be a MusicSound).
-        SoundEvent panoramaMusic = new SoundEvent(new Identifier("music.nether.nether_wastes"));
+		// The identifier of the panorama textures.
+		Identifier backgroundId = new Identifier("cinderscapes", "textures/gui/panorama/panorama");
 
-        // How much the panorama is chosen
-        int weight = 1;
+		// The music sound that the music plays from.
+		MusicSound music = Panorama.Builder.createMenuSound(SoundEvents.MUSIC_MENU);
 
-        // The Movement Settings
+		// How much the panorama is chosen
+		int weight = 1;
 
-        // Does the panorama move?
-        boolean frozen = false;
+		// The Movement Settings
 
-        // How much to add on the X axis
-        float addedX = 0.0F;
+		// Does the panorama move?
+		boolean frozen = false;
 
-        // How much to add on the Y axis
-        float addedY = 0.0F;
+		// How much to add on the X axis
+		float addedX = 0.0F;
 
-        // How fast it moves (compared to normal)
-        float speedMultiplier = 1.0F;
+		// How much to add on the Y axis
+		float addedY = 0.0F;
 
-        // Move woozily
-        boolean woozy = false;
+		// How fast it moves (compared to normal)
+		float speedMultiplier = 1.0F;
 
-        Panorama.MovementSettings movementSettings = new Panorama.MovementSettings(frozen, addedX, addedY, speedMultiplier, woozy);
+		// Move woozily
+		boolean woozy = false;
 
-        panoramas.add(new Panorama(panoramaName, panoramaBackgroundId, panoramaMusic, movementSettings, weight));
-    }
+		Panorama defaultPanorama = new Panorama.Builder(name)
+				.setBackgroundId(backgroundId)
+				.setMusic(music)
+				.setWeight(weight)
+				.setFrozen(frozen)
+				.setAddedX(addedX)
+				.setAddedY(addedY)
+				.setSpeedMultiplier(speedMultiplier)
+				.setWoozy(woozy)
+				.build();
+		
+		panoramas.add(defaultPanorama);
+
+	}
+
 }
 ```
 
