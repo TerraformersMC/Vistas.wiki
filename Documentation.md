@@ -9,7 +9,7 @@ For a real resourcepack, check out [this one](https://www.dropbox.com/s/2axmz20m
 In a resourcepack, to create a panorama, create a `panoramas.json` directly inside of `assets/modid`, where `sounds.json` also goes. `panoramas.json` follows the same format as `sounds.json`. Anything with `(optional)` has the default already set in this example.
 ```groovy
 {
-// The name of the panorama (not locally used)
+// The name of this entry (not locally used)
  "Default Panorama": {
   // The name used for config.
   "name": "minecraft",
