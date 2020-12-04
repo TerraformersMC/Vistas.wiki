@@ -73,7 +73,24 @@ Or use a music sound instead of an identifier. **Don't use both**
 
 ## Java API
 
-#### Api class
+### Gradle
+
+#### build.gradle
+
+```groovy
+modImplementation "com.terraformersmc:vistas:${project.vistas_version}"
+include "com.terraformersmc:vistas:${project.vistas_version}"
+```
+
+#### gradle.properties
+
+```groovy
+vistas_version=1.1.0+build.11
+```
+
+Get versions from [here](https://maven.fabricmc.net/com/terraformersmc/vistas/)
+
+### Api class
 Create a class such as the one below, variables are separated for clarity. Let's use cinderscapes as an example.
 ```java
 public class ExampleVistasApiImpl implements VistasApi {
