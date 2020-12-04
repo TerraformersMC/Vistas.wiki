@@ -10,7 +10,7 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
 ```groovy
 {
 // The name of the panorama (not locally used)
- "default": {
+ "Default Panorama": {
   // The name used for config.
   "name": "minecraft",
 
