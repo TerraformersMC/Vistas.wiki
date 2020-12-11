@@ -127,6 +127,17 @@ public class ExampleVistasApiImpl implements VistasApi {
 		// Move woozily
 		boolean woozy = false;
 
+		// Or just use your own equations for it. These are optional and are by default turned off.
+		
+		// Y'know, just put whatever
+		Function<Float, Float> XEquation = (time) -> {
+			return (float)Math.sin(time * 5) * 38;
+		};
+		
+		Function<Float, Float> YEquation = (time) -> {
+			return (float)Math.sin(time * 15) * 69;
+		};
+
 		Panorama defaultPanorama = new Panorama.Builder(name)
 				.setBackgroundId(backgroundId)
 				.setMusic(music)
@@ -136,6 +147,10 @@ public class ExampleVistasApiImpl implements VistasApi {
 				.setAddedY(addedY)
 				.setSpeedMultiplier(speedMultiplier)
 				.setWoozy(woozy)
+
+				// Again, these things are optional
+				.setXEquation(XEquation)
+				.setYEquation(YEquation)
 				.build();
 		
 		panoramas.add(defaultPanorama);
