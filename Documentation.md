@@ -81,7 +81,7 @@ Or use a music sound instead of an identifier. **Don't use both**
 repositories {
     maven {
         name = 'TerraformersMC'
-        url = 'http://maven.terraformersmc.com/'
+        url = 'https://maven.terraformersmc.com/'
     }
 }
 ```
