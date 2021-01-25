@@ -78,6 +78,15 @@ Or use a music sound instead of an identifier. **Don't use both**
 #### build.gradle
 
 ```groovy
+repositories {
+    maven {
+        name = 'TerraformersMC'
+        url = 'http://maven.terraformersmc.com/'
+    }
+}
+```
+
+```groovy
 modImplementation "com.terraformersmc:vistas:${project.vistas_version}"
 include "com.terraformersmc:vistas:${project.vistas_version}"
 ```
@@ -85,10 +94,10 @@ include "com.terraformersmc:vistas:${project.vistas_version}"
 #### gradle.properties
 
 ```groovy
-vistas_version=1.2.0+build.14
+vistas_version=1.2.1+build.15
 ```
 
-Get versions from [here](https://maven.fabricmc.net/com/terraformersmc/vistas/)
+Get versions from [here](https://maven.terraformersmc.com/releases/com/terraformersmc/vistas)
 
 ### Api class
 Create a class such as the one below, variables are separated for clarity. Let's use cinderscapes as an example.
