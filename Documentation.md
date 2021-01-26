@@ -94,7 +94,7 @@ include "com.terraformersmc:vistas:${project.vistas_version}"
 #### gradle.properties
 
 ```groovy
-vistas_version=1.2.1+build.15
+vistas_version=1.2.3
 ```
 
 Get versions from [here](https://maven.terraformersmc.com/releases/com/terraformersmc/vistas)
