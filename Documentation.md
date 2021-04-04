@@ -1,7 +1,7 @@
 ## Via resourcepack
 
 #### An example resourcepack
-## I have supplied y'all with [a resource pack](https://www.dropbox.com/s/k5uxmzyb5v771i9/Panorama%20Pack%20One.zip?dl=1) that includes some of the main features one might want to use.
+### I have supplied y'all with an [example](https://www.dropbox.com/s/k5uxmzyb5v771i9/Panorama%20Pack%20One.zip?dl=1) that includes some of the main features one might want to use.
 
 ## For a real resourcepack, check out [this one](https://www.dropbox.com/s/2axmz20m7u0h0gb/Blast%20to%20the%20Past.zip?dl=1) that has the old menu panoramas!
 
