@@ -73,7 +73,19 @@ Or use a music sound instead of an identifier. **Don't use both**
  }
 }
 ```
+#### Splash text specification
+In your custom splash.txt files, there exist a few more features present than you can do without vistas installed.
 
+##### Splash 'Imports'
+To add an entire category of splash text from a different panorama, such as the default 'minecraft' panorama, simply put `$` and `$Splash` surrounding the name of the panorama, as such:
+```groovy
+$minecraft$Splash
+```
+This goes recursively. Eg. You redirect to `$other_panorama$Splash` and that includes `$minecraft$Splash`, it will count that aswell.
+
+##### Splash 'variables'
+
+There are two other special splash cases. `$p$Splash` gets replaced with the player's username. Likewise `$P$Splash` gets replaced with the player's username in all capitals.
 
 ## Java API
 
