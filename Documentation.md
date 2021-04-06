@@ -39,7 +39,10 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
   },
 
   // How much this one is picked. (optional)
-  "weight": 1
+  "weight": 1,
+
+  // Custom set of splash text. (optional)
+  "splashTexts": "texts/splashes.txt"
  }
 }
 ```
@@ -65,7 +68,8 @@ Or use a music sound instead of an identifier. **Don't use both**
    "replace_current_music": true
   },
 
-  "weight": 1
+  "weight": 1,
+  "splashTexts": "texts/splashes.txt"
  }
 }
 ```
@@ -94,7 +98,7 @@ include "com.terraformersmc:vistas:${project.vistas_version}"
 #### gradle.properties
 
 ```groovy
-vistas_version=1.3.0
+vistas_version=1.3.1
 ```
 
 Get versions from [here](https://maven.terraformersmc.com/releases/com/terraformersmc/vistas)
@@ -118,6 +122,9 @@ public class ExampleVistasApiImpl implements VistasApi {
 
 		// How much the panorama is chosen
 		int weight = 1;
+
+                // The Set of splash text to use
+                Identifier splashText = new Identifier("cinderscapes", "texts/panorama_splash.txt")
 
 		// The Movement Settings
 
@@ -151,6 +158,7 @@ public class ExampleVistasApiImpl implements VistasApi {
 				.setBackgroundId(backgroundId)
 				.setMusic(music)
 				.setWeight(weight)
+                                .setSplashTexts(splashText)
 				.setFrozen(frozen)
 				.setAddedX(addedX)
 				.setAddedY(addedY)
