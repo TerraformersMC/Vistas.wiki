@@ -7,7 +7,7 @@
 
 #### A written tutorial
 In a resourcepack, to create a panorama, create a `panoramas.json` directly inside of `assets/modid`, where `sounds.json` also goes. `panoramas.json` follows the same format as `sounds.json`. Anything with `(optional)` has the default already set in this example.
-```json
+```groovy
 {
 // The name of this entry (not locally used)
  "Default Panorama": {
@@ -47,7 +47,7 @@ In a resourcepack, to create a panorama, create a `panoramas.json` directly insi
 }
 ```
 Or use a music sound instead of an identifier. **Don't use both**
-```json
+```groovy
 {
  "default": {
   "name": "Minecraft",
