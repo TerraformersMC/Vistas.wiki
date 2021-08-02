@@ -1,6 +1,9 @@
 # Vistas Main Menu Customization
 Vistas as we all know is a library mod that lets us change the main menu to our hearts content! But how do we use the tool you ask yourself? Well dear friend here's just where to learn!
 
+## Example Packs
+If you want an example resourcepack, try **[this one here](https://download847.mediafire.com/f88f8dv5mgug/a4mrsiht100133t/Blast+to+the+Past.zip)** which adds the old panoramas back!
+
 #### As of 1.4:
 
 ## Via Resourcepack
