@@ -4,6 +4,8 @@ Vistas as we all know is a library mod that lets us change the main menu to our 
 ## Example Packs
 If you want an example resourcepack, try **[this one here](https://download847.mediafire.com/f88f8dv5mgug/a4mrsiht100133t/Blast+to+the+Past.zip)** which adds the old panoramas back!
 
+Or a community made pack! **[this one here](https://www.curseforge.com/minecraft/texture-packs/extra-panoramas)** adds a ton of new panoramas to check out!
+
 #### As of 1.4:
 
 ## Via Resourcepack
