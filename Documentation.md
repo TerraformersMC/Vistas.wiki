@@ -111,7 +111,7 @@ Want a little more spice in your panoramas? Our API lets you do a few little thi
 ```java
 public class ExampleVistasApiImpl implements VistasApi {
  @Override
- public void appendPanoramas(Set<Panorama> panoramas) {
+ public void registerPanoramas() {
   // All your panorama magic goes here!
   Registry.register(VistasRegistry.PANORAMA_REGISTRY, new Identifier("mod", "panorama_1"), PanoramaGroup.DEFAULT);
  }
