@@ -11,7 +11,7 @@ Just like the `sounds.json` registers sound events, we use a similar system. Ins
 
 ### panoramas.json specification
 The panoramas.json file holds all of the panoramas you want to register within that namespace. Here is an example panoramas.json.
-```json
+```
 {
  "default": {
   "weight": 1, // How often this panorama is chosen
