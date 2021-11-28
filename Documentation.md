@@ -9,6 +9,7 @@ Just like the `sounds.json` registers sound events, we use a similar system. Ins
 
 ### panoramas.json specification
 The panoramas.json file holds all of the panoramas you want to register within that namespace. Here is an example panoramas.json.
+If you want a clean, non-commented template, [click here.](https://github.com/TerraformersMC/Vistas/blob/1.17/src/main/resources/assets/vistas/panoramas.json)
 ```
 {
  "default": {
