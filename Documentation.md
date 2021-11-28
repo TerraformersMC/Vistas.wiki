@@ -4,8 +4,6 @@ Vistas as we all know is a library mod that lets us change the main menu panoram
 ## Example Packs
 If you want an example resourcepack, try **[this one here](https://drive.google.com/file/d/1TUo_Y1MMnR42rtKzyeBv-AHVdqMGJ2-G/view?usp=sharing)** which adds the old panoramas back!
 
-#### As of 1.4:
-
 ## Via Resourcepack
 Just like the `sounds.json` registers sound events, we use a similar system. Inside your resourcepack, `assets/` you will create a folder. This folder is your namespace (keep that in mind later). Then in there you create a `panoramas.json` file!
 
