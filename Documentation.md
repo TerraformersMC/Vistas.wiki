@@ -73,8 +73,6 @@ For example, you could just have this and it will work.
 }
 ```
 
-Every other option is self explanatory, toy around and see what everything does if you still don't understand!
-
 ## Via Java
 Want a little more spice in your panoramas? Our API lets you do a few little things in Java that you cant have a json file do!
 
