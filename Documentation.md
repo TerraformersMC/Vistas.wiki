@@ -1,10 +1,8 @@
 # Vistas Main Menu Customization
-Vistas as we all know is a library mod that lets us change the main menu to our hearts content! But how do we use the tool you ask yourself? Well dear friend here's just where to learn!
+Vistas as we all know is a library mod that lets us change the main menu panorama to our hearts content! But how do we use the tool you ask yourself? Well dear friend here's just where to learn!
 
 ## Example Packs
-If you want an example resourcepack, try **[this one here](https://download847.mediafire.com/f88f8dv5mgug/a4mrsiht100133t/Blast+to+the+Past.zip)** which adds the old panoramas back!
-
-Or a community made pack! **[this one here](https://www.curseforge.com/minecraft/texture-packs/extra-panoramas)** adds a ton of new panoramas to check out!
+If you want an example resourcepack, try **[this one here](https://drive.google.com/file/d/1TUo_Y1MMnR42rtKzyeBv-AHVdqMGJ2-G/view?usp=sharing)** which adds the old panoramas back!
 
 #### As of 1.4:
 
@@ -16,51 +14,53 @@ The panoramas.json file holds all of the panoramas you want to register within t
 ```json
 {
  "default": {
-  "weight": 1,
-  "music": {
-   "sound": "music.menu",
-   "min_delay": 20,
-   "max_delay": 600,
-   "replace_current_music": true
+  "weight": 1, // How often this panorama is chosen
+  "musicSound": {
+   "sound": "music.menu", // The music to play
+   "min_delay": 20, // The minimum time waiting for music to play
+   "max_delay": 600, // The maximum time waiting for music to play (music will play at some interval between these two values)
+   "replace_current_music": true // Whether or not to stop the music currently playing and play this one, or to keep playing the previous music and only play this one after that one stops.
   },
-  "splashTexts": "texts/splashes.txt",
-  "titleSettings": {
-   "titleId": "textures/gui/title/minecraft.png",
-   "showEdition": true,
-   "addedX": 0,
-   "addedY": 0,
-   "addedSplashX": 0,
-   "addedSplashY": 0,
-   "outlined": true
+  "splashText": "minecraft:texts/splashes.txt", // The set of splash texts to use
+  "logoControl": {
+   "logoId": "textures/gui/title/minecraft.png", // The id for the 'MINECRAFT' logo replacement. (Default is a 512x512 image, to maintain pixel consistency, keep it in that size, centred at the middle.
+   "logoX": 0.0, // How much to move the title (from its location) in the X direction
+   "logoY": 0.0, // How much to move the title (from its location) in the Y direction
+   "logoRot": 0.0, // How much to rotate the title (anchored around its centre)
+   "outlined": true, // Whether or not to outline the title
+   "splashX": 0.0, // How much to move the splash (from its location) in the X direction
+   "splashY": 0.0, // How much to move the splash (from its location) in the Y direction
+   "splashRot": -20.0, // How much to rotate the splash (anchored around its centre)
+   "showEdition": true // Whether or not to show 'Java Edition'
   },
-  "panoramas": [
+  "cubemaps": [ // An array of the cubemaps (in order) to render. Top of the list renders first (behind), bottom of the list renders last (in front), transparency applies.
    {
-    "backgroundId": "textures/gui/title/background/panorama",
-    "movementSettings": {
-     "frozen": false,
-     "addedX": 0.0,
-     "addedY": 0.0,
-     "speedMultiplier": 1.0,
-     "woozy": false
+    "cubemapId": "textures/gui/title/background/panorama", // The id for the cubemap to render. Must have images _0-_5. If it has an overlay, it will render that after it renders the cubemap.
+    "rotationControl": {
+     "frozen": false, // Do not rotate
+     "woozy": false, // Rotate in a custom weird way
+     "addedPitch": 0.0, // Rotate up or down extra
+     "addedYaw": 0.0, // Rotate left or right extra
+     "addedRoll": 0.0, // Rotate Clockwise or Counterclockwise
+     "speedMultiplier": 1.0 // Move faster or slower
     },
-    "visualSettings": {
-     "fov": 85.0,
-     "xLength": 2.0,
-     "yLength": 2.0,
-     "zLength": 2.0,
-     "addedX": 0.0,
-     "addedY": 0.0,
-     "addedZ": 0.0,
-     "colorR": 255,
-     "colorG": 255,
-     "colorB": 255,
-     "alpha": 255
+    "visualControl": {
+     "fov": 85.0, // FOV in which the cubemap will render at
+     "width": 2.0, // Width of the cubemap
+     "height": 2.0, // Height of the cubemap
+     "depth": 2.0, // Depth of the cubemap
+     "addedX": 0.0, // Move the camera inside the cubemap in the X direction
+     "addedY": 0.0, // Move the camera inside the cubemap in the Y direction
+     "addedZ": 0.0, // Move the camera inside the cubemap in the Z direction
+     "colorR": 255.0, // Color the cubemap (using the multiply method) on the Red channel
+     "colorG": 255.0, // Color the cubemap (using the multiply method) on the Green channel
+     "colorB": 255.0, // Color the cubemap (using the multiply method) on the Blue channel
+     "colorA": 255.0 // Color the cubemap (using the multiply method) on the Alpha channel
     }
    }
   ]
  }
 }
-
 ```
 This one will register as namespace:default (replace namespace with whatever namespace folder you put the panoramas.json inside). Whenever you put in config that registry identifier, it will call to this panorama. Make sure that the name you give it though is a valid identifier. No Capital letters or special characters. only numbers 0-9, letters a-z, and underscores are allowed.
 
@@ -74,33 +74,6 @@ For example, you could just have this and it will work.
 }
 ```
 
-For the `music` field, you can either have the full MusicSound (keep in mind that the MusicSound CODEC requires all options to be avaliable), which is what is shown in the example, or just the Identifier.
-```json
-"music": "music.menu"
-```
-Either will work.
-
-For the `panoramas` field, it is an array and goes in order top to bottom. Entries further up will get rendered first and entries near the bottom will render last.
-
-As everything is optional, you can even have
-```json
-"panoramas": [
- {
- }
-]
-```
-
-To add more, simply put a comma and create another one!
-```json
-"panoramas": [
- {
- },
- {
- }
-]
-```
-And you can do this as many times as you please!
-
 Every other option is self explanatory, toy around and see what everything does if you still don't understand!
 
 ## Via Java
@@ -111,12 +84,11 @@ Want a little more spice in your panoramas? Our API lets you do a few little thi
 ```java
 public class ExampleVistasApiImpl implements VistasApi {
  @Override
- public void registerPanoramas() {
+ public void appendPanoramas(Map<Identifier, Panorama> set) {
   // All your panorama magic goes here!
-  Registry.register(VistasRegistry.PANORAMA_REGISTRY, new Identifier("mod", "panorama_1"), PanoramaGroup.DEFAULT);
+  set.put(new Identifier("mod", "panorama_1"), Panorama.DEFAULT);
  }
 ```
-The only thing that the Java API has over the json specifications is in MovementSettings you can use a function as opposed to the only nifty movement you can get in there, which being `woozy`.
 
 ### fabric.mod.json
 To get the api to work, in your fabric.mod.json, have something like this. `com.example.mod.ExampleVistasApiImpl` will be replaced with wherever your class is.
