@@ -14,7 +14,7 @@ The panoramas.json file holds all of the panoramas you want to register within t
 ```json
 {
  "default": {
-  "weight": 1, // How often this panorama is chosen
+  "weight": 1, //How often this panorama is chosen
   "musicSound": {
    "sound": "music.menu", // The music to play
    "min_delay": 20, // The minimum time waiting for music to play
