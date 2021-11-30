@@ -2,7 +2,7 @@
 Vistas as we all know is a library mod that lets us change the main menu panorama to our hearts content! But how do we use the tool you ask yourself? Well dear friend here's just where to learn!
 
 ## Example Packs
-If you want an example resourcepack, try **[this one here](https://drive.google.com/file/d/1TUo_Y1MMnR42rtKzyeBv-AHVdqMGJ2-G/view?usp=sharing)** which adds the old panoramas back!
+If you want an example resourcepack, try **[this one here](https://drive.google.com/file/d/13HYHr_7rhxlNmkLMh390jujWaEv3CM-J/view?usp=sharing)** which adds the old panoramas back!
 
 ## Via Resourcepack
 Just like the `sounds.json` registers sound events, we use a similar system. Inside your resourcepack, `assets/` you will create a folder. This folder is your namespace (keep that in mind later). Then in there you create a `panoramas.json` file!
