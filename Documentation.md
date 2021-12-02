@@ -91,7 +91,7 @@ dependencies {
  modImplementation "com.terraformersmc:Vistas:${project.vistas_version}"
 }
 ```
-Then, in your gradle.properties, put a line like this.
+Then, in your gradle.properties, put a line like this. You can change it to be whatever version available. Though, versions before 2.0.0 are stored in `com.terraformersmc:vistas` (with a lowercase `v`) in the maven. As for why? Not sure.
 ```groovy
 vistas_version=2.1.0
 ```
