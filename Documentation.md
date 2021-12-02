@@ -76,6 +76,26 @@ For example, you could just have this and it will work.
 ## Via Java
 Want a little more spice in your panoramas? Our API lets you do a few little things in Java that you cant have a json file do!
 
+### build.gradle
+To implement the mod into your build.gradle, you first need to add the TerraformersMC maven to your repositories.
+```groovy
+repositories {
+ maven {
+  url = 'https://maven.terraformersmc.com/'
+ }
+}
+```
+Then, in your dependencies section, you need to put this.
+```groovy
+dependencies {
+ modImplementation "com.terraformersmc:Vistas:${project.vistas_version}"
+}
+```
+Then, in your gradle.properties, put a line like this.
+```groovy
+vistas_version=2.1.0
+```
+
 ### Api Class
 `VistasApi.class` is a class that you can implement and register all your panoramas there!
 ```java
